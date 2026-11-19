@@ -17,7 +17,6 @@ public class ModFluids {
         Services.PLATFORM.registerFluids();
     }
 
-    /** Built on first use so the block and bucket can hold it before the fluid registry fires. */
     public static FlowingFluid freshwater() {
         if (freshwater == null) freshwater = Services.PLATFORM.createFreshwaterSource();
         return freshwater;

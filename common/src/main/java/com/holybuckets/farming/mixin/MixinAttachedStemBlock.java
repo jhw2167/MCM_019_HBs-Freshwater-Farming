@@ -26,7 +26,7 @@ public abstract class MixinAttachedStemBlock {
         ManagedPlant plant = CropGrowthManager.getPlant(result.getBlock());
         if (plant == null || plant.getType() != ManagedPlant.Type.STEM) return;
 
-        int resetAge = Math.min(ModConfig.getInstance().getStemPlantResetAge(), plant.getMaxAge());
+        int resetAge = Math.min(ModConfig.init().getStemPlantResetAge(), plant.getMaxAge());
         cir.setReturnValue(result.setValue(plant.getAge(), resetAge));
     }
 

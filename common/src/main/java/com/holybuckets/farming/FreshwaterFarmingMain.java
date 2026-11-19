@@ -3,7 +3,10 @@ package com.holybuckets.farming;
 
 import com.holybuckets.farming.config.FreshwaterFarmingConfig;
 import com.holybuckets.farming.config.ModConfig;
+import com.holybuckets.farming.core.AlmanacRecipe;
+import com.holybuckets.farming.core.CropAlmanac;
 import com.holybuckets.farming.core.CropGrowthManager;
+import com.holybuckets.foundation.GeneralConfig;
 import com.holybuckets.foundation.event.EventRegistrar;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.api.event.EventPriority;
@@ -24,8 +27,9 @@ public class FreshwaterFarmingMain {
     private static boolean DEV_MODE = false;
     public static FreshwaterFarmingMain INSTANCE;
 
-    private FreshwaterFarmingConfig generalConfig;
-    private ModConfig modConfig;
+    private static GeneralConfig GENERAL_CONFIG;
+    public static FreshwaterFarmingConfig CONFIG;
+    public static ModConfig MOD_CONFIG;
 
     public FreshwaterFarmingMain()
     {
@@ -49,26 +53,25 @@ public class FreshwaterFarmingMain {
         //Events
         EventRegistrar registrar = EventRegistrar.getInstance();
         CropGrowthManager.init(registrar);
+        CropAlmanac.init(registrar);
+        AlmanacRecipe.init(registrar);
 
         //register local events
-        registrar.registerOnBeforeServerStarted(this::onBeforeServerStarted, EventPriority.High);
+        registrar.registerOnBeforeServerStarted(FreshwaterFarmingMain::onBeforeServerStarted, EventPriority.High);
         registrar.registerOnLevelLoad(this::onLevelLoad, EventPriority.Normal);
         registrar.registerOnLevelUnload(this::onLevelUnload, EventPriority.Low);
         registrar.registerOnServerStopped(this::onServerStopped, EventPriority.Low);
 
     }
 
-    /** Order matters: general config, then json configs, then managers that read them; levels load after this. */
-    private void onBeforeServerStarted(ServerStartingEvent e) {
-        MinecraftServer server = e.getServer();
 
-        generalConfig = Balm.getConfig().getActiveConfig(FreshwaterFarmingConfig.class);
+    private static void onBeforeServerStarted(ServerStartingEvent e) {
+
+        CONFIG = Balm.getConfig().getActiveConfig(FreshwaterFarmingConfig.class);
         DEV_MODE = false;
+        MOD_CONFIG = ModConfig.init(CONFIG);
 
-        modConfig = ModConfig.getInstance();
-        modConfig.load(server.registryAccess(), generalConfig);
-
-        CropGrowthManager.onServerStarting(server, generalConfig, modConfig);
+        CropGrowthManager.onServerStarting(CONFIG, MOD_CONFIG);
     }
 
     private void onLevelLoad(LevelLoadingEvent.Load e) {
@@ -83,18 +86,18 @@ public class FreshwaterFarmingMain {
 
     private void onServerStopped(ServerStoppedEvent e) {
         CropGrowthManager.onServerStopped();
-        modConfig = null;
-        generalConfig = null;
+        MOD_CONFIG = null;
+        CONFIG = null;
         ModConfig.clear();
     }
 
 
     public FreshwaterFarmingConfig getGeneralConfig() {
-        return generalConfig;
+        return CONFIG;
     }
 
     public ModConfig getModConfig() {
-        return modConfig;
+        return MOD_CONFIG;
     }
 
     @Nullable

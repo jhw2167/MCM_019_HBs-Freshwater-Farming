@@ -1,5 +1,6 @@
 package com.holybuckets.farming.platform;
 
+import com.holybuckets.farming.enchantment.ModEnchantments;
 import com.holybuckets.farming.fluid.FreshwaterFluid;
 import com.holybuckets.farming.fluid.ModFluids;
 import com.holybuckets.farming.platform.services.IPlatformHelper;
@@ -55,5 +56,12 @@ public class FabricPlatformHelper implements IPlatformHelper {
     public void registerFluids() {
         Registry.register(BuiltInRegistries.FLUID, ModFluids.id(ModFluids.FRESHWATER), ModFluids.freshwater());
         Registry.register(BuiltInRegistries.FLUID, ModFluids.id(ModFluids.FLOWING_FRESHWATER), ModFluids.flowingFreshwater());
+    }
+
+    @Override
+    public void registerEnchantments() {
+        Registry.register(BuiltInRegistries.ENCHANTMENT, ModEnchantments.id(ModEnchantments.PURIFICATION_ID), ModEnchantments.PURIFICATION);
+        Registry.register(BuiltInRegistries.ENCHANTMENT, ModEnchantments.id(ModEnchantments.FULLER_ID), ModEnchantments.FULLER);
+        Registry.register(BuiltInRegistries.ENCHANTMENT, ModEnchantments.id(ModEnchantments.DRAINING_ID), ModEnchantments.DRAINING);
     }
 }

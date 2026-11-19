@@ -26,7 +26,7 @@ public class MixinLiquidBlockRenderer {
     @Redirect(method = "tesselate", at = @At(value = "INVOKE", remap = false,
         target = "Lnet/minecraftforge/client/extensions/common/IClientFluidTypeExtensions;getTintColor(Lnet/minecraft/world/level/material/FluidState;Lnet/minecraft/world/level/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)I"))
     private int hbs_farming$getTintColor(IClientFluidTypeExtensions extensions, FluidState state, BlockAndTintGetter level, BlockPos pos) {
-        if (FreshwaterFluid.isFreshwater(state)) return FreshwaterClient.getTintColor(level, pos);
+        if (FreshwaterFluid.isFreshwater(state)) return FreshwaterClient.NO_TINT;
         return extensions.getTintColor(state, level, pos);
     }
 

@@ -1,11 +1,13 @@
 package com.holybuckets.farming.platform;
 
 import com.holybuckets.farming.Constants;
+import com.holybuckets.farming.enchantment.ModEnchantments;
 import com.holybuckets.farming.fluid.ForgeFreshwaterFluid;
 import com.holybuckets.farming.fluid.ModFluids;
 import com.holybuckets.farming.platform.services.IPlatformHelper;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.FlowingFluid;
@@ -19,6 +21,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 public class ForgePlatformHelper implements IPlatformHelper {
 
     private static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(ForgeRegistries.FLUIDS, Constants.MOD_ID);
+    private static final DeferredRegister<Enchantment> ENCHANTMENTS = DeferredRegister.create(ForgeRegistries.ENCHANTMENTS, Constants.MOD_ID);
 
     @Override
     public String getPlatformName() {
@@ -63,5 +66,13 @@ public class ForgePlatformHelper implements IPlatformHelper {
         FLUIDS.register(ModFluids.FRESHWATER, ModFluids::freshwater);
         FLUIDS.register(ModFluids.FLOWING_FRESHWATER, ModFluids::flowingFreshwater);
         FLUIDS.register(FMLJavaModLoadingContext.get().getModEventBus());
+    }
+
+    @Override
+    public void registerEnchantments() {
+        ENCHANTMENTS.register(ModEnchantments.PURIFICATION_ID, () -> ModEnchantments.PURIFICATION);
+        ENCHANTMENTS.register(ModEnchantments.FULLER_ID, () -> ModEnchantments.FULLER);
+        ENCHANTMENTS.register(ModEnchantments.DRAINING_ID, () -> ModEnchantments.DRAINING);
+        ENCHANTMENTS.register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 }

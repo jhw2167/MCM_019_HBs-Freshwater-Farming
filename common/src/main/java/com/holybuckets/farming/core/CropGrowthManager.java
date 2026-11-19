@@ -9,13 +9,9 @@ import com.holybuckets.foundation.console.Messager;
 import com.holybuckets.foundation.event.EventRegistrar;
 import com.holybuckets.foundation.event.custom.PlayerInteractEvent;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
-import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
-import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
-import net.blay09.mods.balm.api.event.UseBlockEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
@@ -29,10 +25,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraft.world.phys.BlockHitResult;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
@@ -56,9 +52,9 @@ public class CropGrowthManager {
 
     //** STATICS
     static final Map<LevelAccessor, CropGrowthManager> MANAGERS = new HashMap<>();
-    private static final Reference2ObjectOpenHashMap<Block, ManagedPlant> PLANTS = new Reference2ObjectOpenHashMap<>();
-    private static final Set<Item> PLANT_ITEMS = new ReferenceOpenHashSet<>();
-    private static final Reference2ObjectOpenHashMap<Item, ManagedPlant> PLANTS_BY_ITEM = new Reference2ObjectOpenHashMap<>();
+    private static final Map<Block, ManagedPlant> PLANTS = new HashMap<>();
+    private static final Set<Item> PLANT_ITEMS = new HashSet<>();
+    private static final Map<Item, ManagedPlant> PLANTS_BY_ITEM = new HashMap<>();
     private static FreshwaterFarmingConfig GENERAL_CONFIG;
     private static ModConfig MOD_CONFIG;
 
@@ -94,7 +90,7 @@ public class CropGrowthManager {
         registrar.registerOnPlayerInteract(PlayerInteractEvent.RightClickInteraction.class, CropGrowthManager::onUseBlock);
     }
 
-    public static void onServerStarting(MinecraftServer server, FreshwaterFarmingConfig generalConfig, ModConfig modConfig) {
+    public static void onServerStarting(FreshwaterFarmingConfig generalConfig, ModConfig modConfig) {
         GENERAL_CONFIG = generalConfig;
         MOD_CONFIG = modConfig;
         MANAGERS.clear();
@@ -124,8 +120,9 @@ public class CropGrowthManager {
         PLANTS.clear();
         PLANT_ITEMS.clear();
         PLANTS_BY_ITEM.clear();
-        for (Block block : BuiltInRegistries.BLOCK) {
-            ManagedPlant plant = ManagedPlant.classify(block);
+        for (Block block : BuiltInRegistries.BLOCK)
+        {
+            ManagedPlant plant = ManagedPlant.determineCropType(block);
             if (plant == null) continue;
             PLANTS.put(block, plant);
             PLANT_ITEMS.add(plant.getSeed());
@@ -147,9 +144,9 @@ public class CropGrowthManager {
         return PLANTS.get(block);
     }
 
-    /** Every item that plants a managed plant, as resolved at server start. */
-    public static Set<Item> getManagedSeeds() {
-        return java.util.Collections.unmodifiableSet(PLANT_ITEMS);
+    // Every item that plants a managed plant
+    public static Set<Item> getSeeds() {
+        return PLANT_ITEMS;
     }
 
     public static boolean isManagedPlant(BlockState state) {
@@ -186,7 +183,7 @@ public class CropGrowthManager {
             Messager.getInstance().sendBottomActionHint(player, seed.getDescription().getString() + " needs access to the sky to grow");
         }
 
-    /** From the head of ServerLevel#tickChunk; the random ticks that follow belong to this chunk. */
+    //Mixin From the head of ServerLevel#tickChunk; the random ticks that follow belong to this chunk
     private Map<Item,Float> cachedSeedGrowthModifier;
     public void onChunkTick(LevelChunk chunk, int randomTickSpeed)
     {
@@ -254,7 +251,7 @@ public class CropGrowthManager {
         catchUpTicksPerTick = baseTickChance >= 1f ? 0f : 1f / baseTickChance - 1f;
     }
 
-    /** Foundation's sleep-inclusive tick count, computed at most once per game tick. */
+    // Foundation's sleep-inclusive tick count
     public long getGrowthTime() {
         long gameTime = level.getGameTime();
         if (gameTime != cachedGameTime) {
@@ -268,7 +265,6 @@ public class CropGrowthManager {
         return cachedGrowthTime;
     }
 
-    /** Unlisted biome and seed pairings return the standard rate of 1. */
     public float getGrowthModifier(BlockPos pos, Item seed) {
         return modConfig.getGrowthModifier(level.getBiome(pos), seed);
     }

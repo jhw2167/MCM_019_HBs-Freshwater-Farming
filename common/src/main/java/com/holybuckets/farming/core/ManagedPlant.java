@@ -74,7 +74,8 @@ public final class ManagedPlant {
 
 
     @Nullable
-    public static ManagedPlant classify(Block block) {
+    public static ManagedPlant determineCropType(Block block)
+    {
         if (block instanceof CropBlock crop) {
             IntegerProperty age = findAge(block);
             if (age == null) return null;

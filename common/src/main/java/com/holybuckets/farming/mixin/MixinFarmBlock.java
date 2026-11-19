@@ -15,7 +15,7 @@ public abstract class MixinFarmBlock {
     /** Same 9x2x9 range as vanilla; falls through to the vanilla water check when no alternate block is found. */
     @Inject(method = "isNearWater", at = @At("HEAD"), cancellable = true)
     private static void hbs_farming$isNearAlternateFreshwater(LevelReader level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
-        ModConfig config = ModConfig.getInstance();
+        ModConfig config = ModConfig.init();
         if (!config.hasAlternateFreshwater()) return;
 
         for (BlockPos checked : BlockPos.betweenClosed(pos.offset(-4, 0, -4), pos.offset(4, 1, 4))) {

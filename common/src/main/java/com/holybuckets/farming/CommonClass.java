@@ -4,6 +4,7 @@ import com.holybuckets.foundation.event.BalmEventRegister;
 import com.holybuckets.farming.block.ModBlocks;
 import com.holybuckets.farming.config.FreshwaterFarmingConfig;
 import com.holybuckets.farming.block.be.ModBlockEntities;
+import com.holybuckets.farming.enchantment.ModEnchantments;
 import com.holybuckets.farming.fluid.ModFluids;
 import com.holybuckets.farming.item.ModItems;
 import com.holybuckets.farming.menu.ModMenus;
@@ -37,6 +38,7 @@ public class CommonClass {
         BalmEventRegister.registerEvents();
         BalmEventRegister.registerCommands();
         ModFluids.initialize();
+        ModEnchantments.initialize();
         ModBlocks.initialize(Balm.getBlocks());
         ModBlockEntities.initialize(Balm.getBlockEntities());
         ModItems.initialize(Balm.getItems());

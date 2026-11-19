@@ -6,8 +6,12 @@
     "compatibilityLevel": "JAVA_17",
     "mixins": [
         "MixinServerLevel",
+        "MixinBiome",
+        "MixinRecipeManager",
         "MixinFarmBlock",
-        "MixinAttachedStemBlock"
+        "MixinAttachedStemBlock",
+        "MixinBucketItem",
+        "MixinItemUtils"
     ],
     "client": [
     ],

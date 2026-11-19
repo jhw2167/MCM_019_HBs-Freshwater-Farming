@@ -49,4 +49,6 @@ public interface IPlatformHelper {
     BucketItem createFreshwaterBucket(Item.Properties properties);
 
     void registerFluids();
+
+    void registerEnchantments();
 }
