@@ -56,7 +56,8 @@ public abstract class FreshwaterFluid extends WaterFluid {
     }
 
     public static boolean shouldFreeze(Biome biome, LevelReader level, BlockPos pos, boolean mustBeAtEdge) {
-        if (!ModConfig.init().freshwaterFreezesIn(biome)) return false;
+        ModConfig config = ModConfig.getInstance();
+        if (config == null || !config.freshwaterFreezesIn(biome)) return false;
         if (pos.getY() < level.getMinBuildHeight() || pos.getY() >= level.getMaxBuildHeight()) return false;
         if (level.getBrightness(LightLayer.BLOCK, pos) >= 10) return false;
 

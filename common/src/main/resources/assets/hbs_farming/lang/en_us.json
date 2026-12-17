@@ -1,5 +1,6 @@
 {
   "block.hbs_farming.freshwater": "Freshwater",
+  "block.hbs_farming.freshwater_cauldron": "Freshwater Cauldron",
   "item.hbs_farming.freshwater_bucket": "Freshwater Bucket",
   "item.hbs_farming.farmers_almanac": "Farmer's Almanac",
   "item.hbs_farming.farmers_almanac.descr": "Hold in your with seeds in your inventory and an overlay will give favorable and unfavorable biomes for growing these sides",

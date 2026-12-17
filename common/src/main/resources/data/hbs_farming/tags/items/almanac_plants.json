@@ -1,0 +1,36 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:villager_plantable_seeds",
+    "#minecraft:saplings",
+    "#minecraft:flowers",
+    "minecraft:wheat_seeds",
+    "minecraft:beetroot_seeds",
+    "minecraft:melon_seeds",
+    "minecraft:pumpkin_seeds",
+    "minecraft:torchflower_seeds",
+    "minecraft:pitcher_pod",
+    "minecraft:carrot",
+    "minecraft:potato",
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "minecraft:cocoa_beans",
+    "minecraft:nether_wart",
+    "minecraft:sugar_cane",
+    "minecraft:cactus",
+    "minecraft:bamboo",
+    "minecraft:kelp",
+    {
+      "id": "#forge:seeds",
+      "required": false
+    },
+    {
+      "id": "#forge:crops",
+      "required": false
+    },
+    {
+      "id": "#c:seeds",
+      "required": false
+    }
+  ]
+}

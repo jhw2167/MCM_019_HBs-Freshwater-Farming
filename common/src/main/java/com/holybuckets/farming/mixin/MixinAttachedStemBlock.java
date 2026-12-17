@@ -18,7 +18,7 @@ public abstract class MixinAttachedStemBlock {
 
     /** Vanilla reverts a stem that lost its fruit to max age; drop it to stemPlantResetAge instead. */
     @Inject(method = "updateShape", at = @At("RETURN"), cancellable = true)
-    private void hbs_farming$resetStemAge(BlockState state, Direction facing, BlockState facingState, LevelAccessor level,
+    private void resetStemAge(BlockState state, Direction facing, BlockState facingState, LevelAccessor level,
                                           BlockPos currentPos, BlockPos facingPos, CallbackInfoReturnable<BlockState> cir) {
         BlockState result = cir.getReturnValue();
         if (result == state) return;
@@ -26,7 +26,10 @@ public abstract class MixinAttachedStemBlock {
         ManagedPlant plant = CropGrowthManager.getPlant(result.getBlock());
         if (plant == null || plant.getType() != ManagedPlant.Type.STEM) return;
 
-        int resetAge = Math.min(ModConfig.init().getStemPlantResetAge(), plant.getMaxAge());
+        ModConfig config = ModConfig.getInstance();
+        if (config == null) return;
+
+        int resetAge = Math.min(config.getStemPlantResetAge(), plant.getMaxAge());
         cir.setReturnValue(result.setValue(plant.getAge(), resetAge));
     }
 

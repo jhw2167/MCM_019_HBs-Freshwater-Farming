@@ -15,7 +15,7 @@ public abstract class MixinItemUtils {
     /** Every bucket fill (fluids, cauldrons, fish, milk) goes through here; enchantments follow the bucket. */
     @Inject(method = "createFilledResult(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;Z)Lnet/minecraft/world/item/ItemStack;",
         at = @At("HEAD"), cancellable = true)
-    private static void hbs_farming$carryBucketEnchantments(ItemStack empty, Player player, ItemStack filled, boolean preventDuplicates, CallbackInfoReturnable<ItemStack> cir) {
+    private static void carryBucketEnchantments(ItemStack empty, Player player, ItemStack filled, boolean preventDuplicates, CallbackInfoReturnable<ItemStack> cir) {
         ItemStack replacement = BucketEnchantmentBehavior.onBucketFilled(empty, filled);
         if (replacement != null) {
             cir.setReturnValue(ItemUtils.createFilledResult(empty, player, replacement, preventDuplicates));

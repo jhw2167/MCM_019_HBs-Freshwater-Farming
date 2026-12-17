@@ -1,6 +1,7 @@
 package com.holybuckets.farming;
 
 import com.holybuckets.farming.client.CommonClassClient;
+import com.holybuckets.farming.client.FreshwaterView;
 import com.holybuckets.farming.client.IBewlrRenderer;
 import com.holybuckets.farming.fluid.ModFluids;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -23,6 +24,7 @@ public class FreshwaterFarmingMainForgeClient {
 
     public static void initModBus(IEventBus modEventBus) {
         modEventBus.addListener(FreshwaterFarmingMainForgeClient::onClientSetup);
+        FreshwaterView.init();
     }
 
     private static void onClientSetup(FMLClientSetupEvent event) {

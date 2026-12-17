@@ -16,11 +16,14 @@ public class ModBlocks {
 
     public static Block templateBlock;
     public static Block freshwater;
+    public static Block freshwaterCauldron;
     //public static Block[] scopedSharestones = new SharestoneBlock[DyeColor.values().length];
 
     public static void initialize(BalmBlocks blocks) {
         blocks.register(() -> templateBlock = new EmptyBlock(defaultProperties()), () -> itemBlock(templateBlock), id("template_block"));
         blocks.registerBlock(() -> freshwater = Services.PLATFORM.createFreshwaterBlock(freshwaterProperties()), id(ModFluids.FRESHWATER));
+        blocks.registerBlock(() -> freshwaterCauldron = new FreshwaterCauldronBlock(), id("freshwater_cauldron"));
+        blocks.registerBlockItem(() -> itemBlock(freshwaterCauldron), id("freshwater_cauldron"));
 
         /*
         DyeColor[] colors = DyeColor.values();

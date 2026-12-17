@@ -18,20 +18,20 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class MixinServerLevel {
 
     @Unique
-    private CropGrowthManager hbs_farming$cropGrowthManager;
+    private CropGrowthManager cropGrowthManager;
 
     @Inject(method = "tickChunk", at = @At("HEAD"))
-    private void hbs_farming$onTickChunk(LevelChunk chunk, int randomTickSpeed, CallbackInfo ci) {
-        CropGrowthManager manager = hbs_farming$getManager();
+    private void onTickChunk(LevelChunk chunk, int randomTickSpeed, CallbackInfo ci) {
+        CropGrowthManager manager = getManager();
         if (manager != null) manager.onChunkTick(chunk, randomTickSpeed);
     }
 
     @Redirect(method = "tickChunk", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/world/level/block/state/BlockState;randomTick(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/util/RandomSource;)V"))
-    private void hbs_farming$onBlockRandomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    private void onBlockRandomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         ManagedPlant plant = CropGrowthManager.getPlant(state.getBlock());
         CropGrowthManager manager;
-        if (plant == null || (manager = hbs_farming$getManager()) == null) {
+        if (plant == null || (manager = getManager()) == null) {
             state.randomTick(level, pos, random);
             return;
         }
@@ -41,11 +41,11 @@ public abstract class MixinServerLevel {
     }
 
     @Unique
-    private CropGrowthManager hbs_farming$getManager() {
-        if (hbs_farming$cropGrowthManager == null) {
-            hbs_farming$cropGrowthManager = CropGrowthManager.get((ServerLevel) (Object) this);
+    private CropGrowthManager getManager() {
+        if (cropGrowthManager == null) {
+            cropGrowthManager = CropGrowthManager.get((ServerLevel) (Object) this);
         }
-        return hbs_farming$cropGrowthManager;
+        return cropGrowthManager;
     }
 
 }

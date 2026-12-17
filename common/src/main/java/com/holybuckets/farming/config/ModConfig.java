@@ -39,13 +39,9 @@ public class ModConfig {
 
     private ModConfig() {}
 
-    public static ModConfig init() {
-        if (INSTANCE == null) INSTANCE = new ModConfig();
-        return INSTANCE;
-    }
-
     public static ModConfig init(FreshwaterFarmingConfig config) {
-        init().load(config);
+        INSTANCE = new ModConfig();
+        INSTANCE.load(config);
         return INSTANCE;
     }
 
@@ -53,7 +49,9 @@ public class ModConfig {
         INSTANCE = null;
     }
 
-
+    public static ModConfig getInstance() {
+        return INSTANCE;
+    }
 
     public CropBiomeMatrix getCropBiomeMatrix() {
         return cropBiomeMatrix;
@@ -231,7 +229,8 @@ public class ModConfig {
     @Nullable
     private static Block toBlock(@Nullable String name) {
         if (name == null || name.isBlank()) return null;
-        return HBUtil.BlockUtil.blockNameToBlock(name.trim());
+        Block block = HBUtil.BlockUtil.blockNameToBlock(name.trim());
+        return block == Blocks.AIR ? null : block;
     }
 
     private static IStringSerializable defaultJsonConfig() {

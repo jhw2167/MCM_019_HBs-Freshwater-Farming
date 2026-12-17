@@ -9,12 +9,12 @@ import java.util.function.Function;
 
 public class FreshwaterClient {
 
-    /** Point these at hbs_farming:block/freshwater_* once custom textures exist. */
+    //Vanilla water textures
     public static final ResourceLocation STILL_TEXTURE = new ResourceLocation("minecraft", "block/water_still");
     public static final ResourceLocation FLOWING_TEXTURE = new ResourceLocation("minecraft", "block/water_flow");
     public static final ResourceLocation OVERLAY_TEXTURE = new ResourceLocation("minecraft", "block/water_overlay");
 
-    public static final int NO_TINT = 0xFFFFFFFF;
+    public static final int TINT = 0xFF7FCBFF;
 
     public static TextureAtlasSprite[] getSprites() {
         Function<ResourceLocation, TextureAtlasSprite> atlas = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS);

@@ -1,54 +1,48 @@
 package com.holybuckets.farming.core;
 
 import com.holybuckets.farming.Constants;
-import com.holybuckets.farming.FreshwaterFarmingMain;
 import com.holybuckets.farming.LoggerProject;
-import com.holybuckets.farming.config.ModConfig;
 import com.holybuckets.farming.item.ModItems;
 import com.holybuckets.foundation.event.EventRegistrar;
 import com.holybuckets.foundation.event.custom.PlayerCraftedEvent;
-import net.minecraft.core.NonNullList;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeManager;
-import net.minecraft.world.item.crafting.ShapedRecipe;
-
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Set;
+import net.minecraft.world.level.block.BushBlock;
 
 public class AlmanacRecipe {
 
     private static final String CLASS_ID = "005";
     public static final ResourceLocation ID = new ResourceLocation(Constants.MOD_ID, "farmers_almanac");
+    public static final TagKey<Item> ALMANAC_PLANTS = TagKey.create(Registries.ITEM, new ResourceLocation(Constants.MOD_ID, "almanac_plants"));
+    private static final int BOOKS_REQUIRED = 8;
 
     public static void init(EventRegistrar reg) {
-        reg.registerOnPlayerCrafted(() -> Items.AIR, AlmanacRecipe::onPlayerCrafted);
+        reg.registerOnPlayerCrafted(() -> ModItems.farmersAlmanac, AlmanacRecipe::onPlayerCrafted);
     }
 
     private static void onPlayerCrafted(PlayerCraftedEvent event) {
-        if(!(event.getCraftSlots().getItems().size()==9)) return;
         int countBooks = 0;
-        boolean hasSeed = false;
-        for(ItemStack stack : event.getCraftSlots().getItems()) {
-            if(stack.is(Items.BOOK)) countBooks++;
-            else if(getSeeds().contains(stack.getItem())) hasSeed = true;
+        ItemStack lastEntry = ItemStack.EMPTY;
+        for (ItemStack stack : event.getCraftSlots().getItems()) {
+            if (stack.isEmpty()) continue;
+            if (stack.is(Items.BOOK)) countBooks++;
+            else lastEntry = stack;
         }
-        if(countBooks==8 && hasSeed) {
-            event.getCraftSlots().setItem(4, new ItemStack(ModItems.farmersAlmanac));
-        }
+        if (countBooks == BOOKS_REQUIRED && isPlantOrSeed(lastEntry)) return;
+
+        LoggerProject.logDebug(CLASS_ID + "001", "Blocked almanac craft, last entry was not a plant or seed: " + lastEntry.getItem());
+        event.getCraftedItem().setCount(0);
     }
 
-
-    private static Set<Item> getSeeds() {
-        return CropGrowthManager.getSeeds();
+    private static boolean isPlantOrSeed(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        if (stack.is(ALMANAC_PLANTS) || CropGrowthManager.getSeeds().contains(stack.getItem())) return true;
+        return stack.getItem() instanceof BlockItem blockItem && blockItem.getBlock() instanceof BushBlock;
     }
 
 }

@@ -50,7 +50,9 @@ public class CropAlmanac {
     }
 
     public static void open(ServerPlayer player) {
-        CropBiomeMatrix matrix = ModConfig.init().getCropBiomeMatrix();
+        ModConfig config = ModConfig.getInstance();
+        if (config == null) return;
+        CropBiomeMatrix matrix = config.getCropBiomeMatrix();
         Set<Item> seeds = inventorySeeds(player);
 
         for (Item seed : seeds) {
@@ -61,7 +63,9 @@ public class CropAlmanac {
     }
 
     private static void onEvery20Ticks(ServerTickEvent event) {
-        CropBiomeMatrix matrix = ModConfig.init().getCropBiomeMatrix();
+        ModConfig config = ModConfig.getInstance();
+        if (config == null) return;
+        CropBiomeMatrix matrix = config.getCropBiomeMatrix();
 
         for (ServerPlayer player : HBUtil.PlayerUtil.getAllPlayers()) {
             if (isHoldingAlmanac(player)) sendCurrent(player, matrix, false);
